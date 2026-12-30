@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng Sinh nhật Mẹ • 31/12</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #f7efe8;
+            --bg-sand: #f0e4d8;
+            --paper: #fcf8f4;
+            --burgundy: #7a263a;
+            --burgundy-dark: #5e1b2b;
+            --burgundy-soft: rgba(122, 38, 58, 0.12);
+            --rose-dust: #dfb5be;
+            --rose-deep: #b86c7c;
+            --text-dark: #3f2229;
+            --text-muted: #7a5c63;
+            --border-soft: rgba(122, 38, 58, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(180deg, var(--bg-cream) 0%, #f5ece3 45%, #efe3d7 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* ================= SECTION 1: HERO ================= */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            padding: 56px clamp(20px, 7vw, 110px) 72px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--rose-deep);
+            margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--rose-deep);
+            opacity: 0.7;
+        }
+
+        .hero-title {
+            font-size: clamp(3.4rem, 7.2vw, 6.2rem);
+            line-height: 0.96;
+            font-weight: 600;
+            color: var(--burgundy);
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+        }
+
+        .hero-desc {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 28px;
+            background: var(--burgundy);
+            color: #fff8f5;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(122, 38, 58, 0.22);
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--burgundy-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px rgba(122, 38, 58, 0.28);
+        }
+
+        .hero-note {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: #9b7f86;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Hero Heart Circle */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-wrap {
+            position: relative;
+            width: min(440px, 88vw);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            inset: 4%;
+            border-radius: 50%;
+            border: 1px dashed rgba(184, 108, 124, 0.34);
+            animation: slowSpin 38s linear infinite;
+            pointer-events: none;
+        }
+
+        .orbit-ring.inner {
+            inset: 14%;
+            border-style: solid;
+            border-color: rgba(184, 108, 124, 0.14);
+            animation-direction: reverse;
+            animation-duration: 28s;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .heart-button {
+            position: relative;
+            z-index: 3;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            padding: 18px;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .heart-button:hover {
+            transform: scale(1.04);
+        }
+
+        .heart-button:active {
+            transform: scale(0.97);
+        }
+
+        .heart-svg {
+            width: clamp(160px, 24vw, 220px);
+            height: auto;
+            filter: drop-shadow(0 18px 34px rgba(184, 108, 124, 0.28));
+            animation: heartPulse 2.8s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.045); }
+        }
+
+        .heart-hint {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .whisper-bubble {
+            position: absolute;
+            top: 2%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(255, 252, 249, 0.94);
+            border: 1px solid var(--border-soft);
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(94, 27, 43, 0.1);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.12rem;
+            color: var(--burgundy);
+            width: min(300px, 90%);
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            z-index: 5;
+        }
+
+        .whisper-bubble.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .hero-footer-bar {
+            position: absolute;
+            bottom: 24px;
+            left: clamp(20px, 7vw, 110px);
+            right: clamp(20px, 7vw, 110px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: #93767d;
+        }
+
+        .hero-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        .scroll-cue {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-muted);
+        }
+
+        /* ================= SECTION 2: 3 WISH CARDS ================= */
+        .section {
+            padding: clamp(72px, 10vw, 120px) clamp(20px, 7vw, 110px);
+            max-width: 1220px;
+            margin: 0 auto;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 42px;
+        }
+
+        .section-title {
+            font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+            line-height: 1.06;
+            color: var(--burgundy);
+            font-weight: 600;
+        }
+
+        .section-title em {
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .section-sub {
+            max-width: 300px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .wish-card {
+            position: relative;
+            background: var(--paper);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 32px 26px 28px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(122, 38, 58, 0.08);
+            border-color: rgba(122, 38, 58, 0.28);
+        }
+
+        .wish-card.opened {
+            background: #fffdfb;
+            border-color: rgba(122, 38, 58, 0.32);
+        }
+
+        .wish-num {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #b79aa1;
+            letter-spacing: 1px;
+        }
+
+        .wish-icon {
+            font-size: 1.9rem;
+            margin-bottom: 18px;
+            color: var(--rose-deep);
+        }
+
+        .wish-card h3 {
+            font-size: 1.75rem;
+            color: var(--burgundy);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .wish-body {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease, opacity 0.35s ease;
+        }
+
+        .wish-card.opened .wish-body {
+            max-height: 200px;
+            opacity: 1;
+            margin-bottom: 12px;
+        }
+
+        .wish-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--rose-deep);
+            margin-top: 12px;
+        }
+
+        .wish-card.opened .wish-cta {
+            opacity: 0.55;
+        }
+
+        .wish-progress {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #8f7279;
+        }
+
+        .progress-dots {
+            display: inline-flex;
+            gap: 6px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .progress-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(122, 38, 58, 0.2);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .progress-dots span.active {
+            background: var(--burgundy);
+            transform: scale(1.2);
+        }
+
+        /* ================= SECTION 3: ENVELOPE LETTER ================= */
+        .letter-section {
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 250, 246, 0.65) 100%);
+            border-top: 1px solid rgba(122, 38, 58, 0.08);
+        }
+
+        .letter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(32px, 6vw, 80px);
+            align-items: center;
+        }
+
+        .envelope-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .envelope-card {
+            position: relative;
+            width: min(360px, 88vw);
+            height: 240px;
+            background: linear-gradient(145deg, #f3e6d8, #ead8c5);
+            border-radius: 8px;
+            box-shadow: 0 24px 55px rgba(94, 27, 43, 0.14);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            border: 1px solid rgba(122, 38, 58, 0.12);
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-6px) rotate(-1deg);
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, #f8eee3 0%, #e9d6c2 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(122, 38, 58, 0.1);
+            z-index: 2;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -44%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #9b374f, #6e1e30);
+            box-shadow: 0 8px 18px rgba(94, 27, 43, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8e5ea;
+            font-size: 1.25rem;
+            z-index: 3;
+        }
+
+        .env-label {
+            position: absolute;
+            bottom: 20px;
+            left: 24px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: var(--burgundy);
+            z-index: 3;
+        }
+
+        .env-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            border-bottom: 1px solid var(--burgundy);
+            padding: 6px 0;
+            color: var(--burgundy);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: gap 0.25s ease, opacity 0.25s ease;
+        }
+
+        .link-btn:hover {
+            gap: 14px;
+            opacity: 0.8;
+        }
+
+        /* ================= MODAL: LETTER ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(45, 22, 28, 0.56);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .letter-paper {
+            position: relative;
+            width: min(640px, 100%);
+            max-height: 88vh;
+            overflow-y: auto;
+            background: var(--paper);
+            border-radius: 10px;
+            padding: clamp(28px, 5vw, 52px);
+            box-shadow: 0 30px 70px rgba(38, 12, 18, 0.32);
+            transform: translateY(18px) scale(0.97);
+            transition: transform 0.35s ease;
+        }
+
+        .modal-backdrop.open .letter-paper {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-soft);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--burgundy);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .letter-date {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rose-deep);
+            margin-bottom: 12px;
+        }
+
+        .letter-paper h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--burgundy);
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .letter-paper p {
+            font-size: 0.96rem;
+            color: #4f3138;
+            line-height: 1.85;
+            margin-bottom: 16px;
+        }
+
+        .letter-sign {
+            margin-top: 22px;
+            margin-bottom: 28px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--burgundy);
+        }
+
+        /* ================= FINAL SCENE: 3-SCENE GALAXY EXPERIENCE (00:06 - 00:34) ================= */
+        #galaxy-experience {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: radial-gradient(circle at 50% 45%, #1d1024 0%, #0d0713 55%, #050308 100%);
+            color: #fff6fa;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+            overflow: hidden;
+        }
+
+        #galaxy-experience.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #galaxy-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .galaxy-topbar {
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scene-pills {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .scene-pill {
+            border: none;
+            background: transparent;
+            color: rgba(255, 240, 245, 0.72);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .scene-pill.active {
+            background: linear-gradient(135deg, #f472b6, #be185d);
+            color: #fff;
+        }
+
+        .galaxy-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Scene Layers */
+        .g-scene {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px 64px;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.97);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .g-scene.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        /* Scene 1: Lantern + Opening Message */
+        .lantern-wrap {
+            position: relative;
+            width: 96px;
+            height: 120px;
+            margin-bottom: 24px;
+            animation: lanternFloat 3.6s ease-in-out infinite;
+        }
+
+        @keyframes lanternFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-16px); }
+        }
+
+        .lantern-body {
+            width: 84px;
+            height: 102px;
+            margin: 0 auto;
+            border-radius: 38px 38px 28px 28px;
+            background: radial-gradient(circle at 50% 65%, #fff3d6 0%, #f9a8d4 42%, #be185d 95%);
+            box-shadow: 0 0 42px rgba(244, 114, 182, 0.72), 0 0 90px rgba(251, 146, 60, 0.35);
+            position: relative;
+        }
+
+        .lantern-body::before,
+        .lantern-body::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 6px;
+            border-radius: 4px;
+            background: #5c1630;
+        }
+
+        .lantern-body::before { top: -3px; }
+        .lantern-body::after { bottom: -3px; }
+
+        .g-card {
+            width: min(460px, 92vw);
+            background: rgba(25, 14, 34, 0.72);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 194, 224, 0.28);
+            border-radius: 20px;
+            padding: 30px 26px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .g-kicker {
+            font-size: 0.72rem;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: #f9a8d4;
+            margin-bottom: 10px;
+        }
+
+        .g-card h2 {
+            font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .g-card p {
+            font-size: 0.94rem;
+            color: rgba(255, 236, 245, 0.86);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .g-progress {
+            width: min(320px, 84vw);
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+            margin-top: 22px;
+        }
+
+        .g-progress-bar {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f9a8d4, #fde68a);
+            transition: width 3.2s ease;
+        }
+
+        .g-progress-label {
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: rgba(255, 220, 236, 0.72);
+            font-style: italic;
+        }
+
+        .g-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 26px;
+            background: linear-gradient(135deg, #ec4899, #9d174d);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(236, 72, 153, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .g-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(236, 72, 153, 0.52);
+        }
+
+        /* Scene 2: Particle Cake */
+        .cake-scene-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            width: 100%;
+            padding-bottom: 12px;
+        }
+
+        .cake-wish-box {
+            max-width: 440px;
+            text-align: center;
+            background: rgba(24, 12, 34, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 194, 224, 0.26);
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-bottom: 16px;
+        }
+
+        .cake-wish-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.24rem;
+            color: #ffe4f0;
+        }
+
+        .cake-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Scene 3: Galaxy Photo Orbit */
+        .orbit-photos-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            perspective: 1100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-photo-ring {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            transform-style: preserve-3d;
+        }
+
+        .polaroid-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: clamp(128px, 16vw, 178px);
+            padding: 8px 8px 24px;
+            background: #fffdfb;
+            border-radius: 6px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transform-origin: center center;
+            transition: box-shadow 0.25s ease;
+            backface-visibility: visible;
+        }
+
+        .polaroid-card:hover {
+            box-shadow: 0 0 28px rgba(244, 114, 182, 0.72), 0 18px 45px rgba(0, 0, 0, 0.6);
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 3px;
+            display: block;
+            background: #f4e6ea;
+        }
+
+        .polaroid-card span {
+            display: block;
+            margin-top: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #4f2b35;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .orbit-caption-bar {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 8;
+            text-align: center;
+            background: rgba(20, 10, 28, 0.66);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            color: #ffe4f0;
+            white-space: nowrap;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 150;
+            background: rgba(10, 5, 14, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: min(90vw, 520px);
+            max-height: 70vh;
+            border-radius: 12px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .lightbox p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: #ffe4f0;
+            text-align: center;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid,
+            .letter-grid {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+            .wishes-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-footer-bar {
+                position: static;
+                margin-top: 28px;
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. HERO SECTION ================= -->
+    <header class="hero">
+        <div class="hero-grid">
+            <div>
+                <div class="eyebrow">31 THÁNG 12 — MỘT MÓN QUÀ NHỎ</div>
+                <h1 class="hero-title">Chúc mừng<br>Sinh nhật<br>Mẹ.</h1>
+                <p class="hero-desc">
+                    Có những điều con ít khi nói thành lời.<br>
+                    Hôm nay, con gửi vào đây — dành riêng cho mẹ.
+                </p>
+                <button class="btn-primary" id="open-first-btn">
+                    Mở điều con muốn nói <span>→</span>
+                </button>
+                <div class="hero-note">
+                    <span>♡</span> Một chút thời gian, một nhiều yêu thương.
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit-wrap">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring inner"></div>
+                    <div class="whisper-bubble" id="whisper-bubble"></div>
+                    <button class="heart-button" id="heart-whisper-btn" type="button" aria-label="Chạm vào trái tim">
+                        <svg class="heart-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="heartGrad" cx="38%" cy="32%" r="72%">
+                                    <stop offset="0%" stop-color="#f6dbe2"/>
+                                    <stop offset="55%" stop-color="#dfa7b4"/>
+                                    <stop offset="100%" stop-color="#b96d7f"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M110 182C110 182 22 128 22 68C22 36 46 16 74 16C91 16 104 25 110 38C116 25 129 16 146 16C174 16 198 36 198 68C198 128 110 182 110 182Z" fill="url(#heartGrad)"/>
+                        </svg>
+                        <div class="heart-hint">Chạm vào trái tim<br>sẽ có một điều nhỏ đang chờ mẹ</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-footer-bar">
+            <div class="hero-quote">"Bình yên đôi khi chỉ là được gọi một tiếng mẹ."</div>
+            <a class="scroll-cue" href="#wishes-section">Con thương ở phía dưới ↓</a>
+        </div>
+    </header>
+
+    <!-- ================= 2. WISH CARDS SECTION ================= -->
+    <section class="section" id="wishes-section">
+        <div class="section-head">
+            <div>
+                <div class="eyebrow">01 / NHỮNG ĐIỀU CON MONG</div>
+                <h2 class="section-title">Chẳng mong gì lớn lao,<br>chỉ mong mẹ <em>an vui</em>.</h2>
+            </div>
+            <p class="section-sub">
+                Ba điều ước nhỏ, con gói ghém ở đây. Mẹ chạm vào từng tấm thiệp để mở nhé.
+            </p>
+        </div>
+
+        <div class="wishes-grid">
+            <article class="wish-card" data-wish="1">
+                <div>
+                    <span class="wish-num">01</span>
+                    <div class="wish-icon">☕</div>
+                    <h3>Một chút bình yên</h3>
+                    <p class="wish-body">
+                        Mong mẹ có những buổi sáng thong thả, một tách trà ấm và những ngày không phải lo nghĩ quá nhiều. Mẹ cũng nhớ dành thời gian cho mình nhé.
+                    </p>
+                </div>
+                <div class="wish-cta">Chạm để mở →</div>
+            </article>
+
+            <article class="wish-card" data-wish="2">
+                <div>
+                    <span class="wish-num">02</span>
+                    <div class="wish-icon">✿</div>
+                    <h3>Thật nhiều sức khỏe</h3>
+                    <p class="wish-body">
+                        Mong mẹ ăn ngon, ngủ sâu, luôn khỏe mạnh để những chuyến đi cùng nhau, những bữa cơm nhà mình vẫn còn thật nhiều ở phía trước.
+                    </p>
+                </div>
+                <div class="wish-cta">Chạm để mở →</div>
+            </article>
+
+            <article class="wish-card" data-wish="3">
+                <div>
+                    <span class="wish-num">03</span>
+                    <div class="wish-icon">❋</div>
+                    <h3>Niềm vui mỗi ngày</h3>
+                    <p class="wish-body">
+                        Mong mẹ cười nhiều hơn, làm những điều mẹ thích. Không cần dịp đặc biệt nào, mẹ vẫn luôn xứng đáng được chăm sóc và yêu thương.
+                    </p>
+                </div>
+                <div class="wish-cta">Chạm để mở →</div>
+            </article>
+        </div>
+
+        <div class="wish-progress">
+            <span class="progress-dots" id="wish-dots">
+                <span></span><span></span><span></span>
+            </span>
+            <span id="wish-progress-text">Đã mở 0/3 điều ước dành cho mẹ</span>
+        </div>
+    </section>
+
+    <!-- ================= 3. ENVELOPE SECTION ================= -->
+    <section class="section letter-section" id="letter-section">
+        <div class="letter-grid">
+            <div class="envelope-stage">
+                <div class="envelope-card" id="open-envelope-btn" role="button" tabindex="0" aria-label="Mở lá thư nhỏ">
+                    <div class="env-flap"></div>
+                    <div class="wax-seal">♡</div>
+                    <div class="env-label">Gửi Mẹ...</div>
+                </div>
+                <p class="env-caption">Có những lời, viết ra sẽ dễ hơn...</p>
+            </div>
+
+            <div>
+                <div class="eyebrow">02 / NHỮNG LỜI CHƯA NÓI</div>
+                <h2 class="section-title">Một lá thư nhỏ.<br>Một tình yêu <em>rất lớn</em>.</h2>
+                <p class="hero-desc" style="margin-top: 16px; margin-bottom: 8px;">
+                    Con không giỏi nói những lời tình cảm. Nhưng có một điều, con muốn mẹ luôn biết.
+                </p>
+                <button class="link-btn" id="open-letter-link" type="button">
+                    Mở một lá thư nhỏ <span>→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LETTER MODAL ================= -->
+    <div class="modal-backdrop" id="letter-modal" aria-hidden="true">
+        <article class="letter-paper">
+            <button class="modal-close" id="close-letter-btn" type="button" aria-label="Đóng">✕</button>
+            <div class="letter-date">31 THÁNG 12 • GỬI TỪ TRÁI TIM</div>
+            <h2>Mẹ yêu của con,</h2>
+            <p>
+                Có những yêu thương quen thuộc đến mức con đôi khi quên nói lời cảm ơn. Là bữa cơm mẹ chờ, là câu hỏi “ăn gì chưa?”, là cách mẹ luôn nhớ những điều nhỏ nhất về con.
+            </p>
+            <p>
+                Càng lớn, con càng hiểu: phía sau sự bình yên của con là biết bao lo toan mẹ giữ lại cho mình. Cảm ơn mẹ vì đã luôn ở đó, bằng tình thương bền bỉ và dịu dàng.
+            </p>
+            <p>
+                Ngày 31/12, con không mong gì hơn là mẹ thật khỏe, thật vui và bớt lo cho con một chút. Mẹ hãy dành thêm thời gian cho những điều mình thích. Những việc còn lại, chỉ cần được cùng mẹ sẻ chia.
+            </p>
+            <p>
+                Con có thể không nói điều này mỗi ngày, nhưng con luôn thấy mình may mắn vì được làm con của mẹ.
+            </p>
+            <div class="letter-sign">
+                Thương mẹ thật nhiều,<br>
+                con
+            </div>
+            <button class="btn-primary" id="open-galaxy-btn" type="button">
+                Xem album kỷ niệm 3D <span>→</span>
+            </button>
+        </article>
+    </div>
+
+    <!-- ================= FINAL: 3-SCENE GALAXY EXPERIENCE (00:06 - 00:34) ================= -->
+    <section id="galaxy-experience" aria-hidden="true">
+        <canvas id="galaxy-canvas"></canvas>
+
+        <div class="galaxy-topbar">
+            <div class="scene-pills">
+                <button class="scene-pill active" data-scene="1" type="button">1. Đèn lồng</button>
+                <button class="scene-pill" data-scene="2" type="button">2. Bánh kem</button>
+                <button class="scene-pill" data-scene="3" type="button">3. Xem ảnh</button>
+            </div>
+            <button class="galaxy-close" id="close-galaxy-btn" type="button" aria-label="Đóng">✕</button>
+        </div>
+
+        <!-- Cảnh 1: Đèn lồng & lời chúc mở đầu (00:06 - 00:11) -->
+        <div class="g-scene active" id="g-scene-1">
+            <div class="lantern-wrap">
+                <div class="lantern-body"></div>
+            </div>
+            <div class="g-card">
+                <div class="g-kicker">31 THÁNG 12 • LỜI CHÚC MỞ ĐẦU</div>
+                <h2>Chúc Mừng Sinh Nhật Mẹ</h2>
+                <p>
+                    Giữa bầu trời đầy sao cuối năm, con gửi đến mẹ một chiếc đèn lồng sáng ấm với tất cả bình yên, sức khỏe và niềm vui.
+                </p>
+                <button class="g-btn" id="to-scene-2-btn" type="button">Chạm để mở bánh sinh nhật →</button>
+            </div>
+            <div class="g-progress">
+                <div class="g-progress-bar" id="g-progress-bar"></div>
+            </div>
+            <div class="g-progress-label">Đang mở những tâm tư của ngày 31/12...</div>
+        </div>
+
+        <!-- Cảnh 2: Bánh sinh nhật 2 tầng bằng hạt (00:12 - 00:22) -->
+        <div class="g-scene" id="g-scene-2">
+            <div class="cake-scene-inner">
+                <div class="cake-wish-box">
+                    <p id="cake-wish-text">Chúc mọi điều ước của Mẹ sẽ luôn thành hiện thực nhé!</p>
+                </div>
+                <div class="cake-actions">
+                    <button class="g-btn" id="blow-candle-btn" type="button">🕯 Thổi nến</button>
+                    <button class="g-btn" id="to-scene-3-btn" type="button" style="background: rgba(255,255,255,0.14); box-shadow: none;">
+                        Xem ảnh kỷ niệm →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cảnh 3: Album ảnh bay xoáy trong ngân hà (00:23 - 00:34) -->
+        <div class="g-scene" id="g-scene-3">
+            <div class="orbit-photos-stage">
+                <div class="orbit-photo-ring" id="orbit-photo-ring"></div>
+            </div>
+            <div class="orbit-caption-bar">Chạm vào từng bức ảnh để phóng to kỷ niệm của mẹ ✨</div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <img id="lightbox-img" src="" alt="Ảnh kỷ niệm">
+        <p id="lightbox-caption"></p>
+    </div>
+
+    <script>
+        /* ============ 1. WHISPER HEART IN HERO ============ */
+        const whispers = [
+            "Mẹ không cần làm gì cả. Hôm nay, chỉ cần nhận yêu thương thôi.",
+            "Cảm ơn mẹ vì luôn là nơi bình yên nhất để con trở về.",
+            "Chúc mẹ ngày 31/12 thật ấm áp và luôn cười thật tươi nhé!"
+        ];
+        let whisperIndex = 0;
+        let whisperTimer = null;
+        const whisperBubble = document.getElementById('whisper-bubble');
+
+        document.getElementById('heart-whisper-btn').addEventListener('click', () => {
+            whisperBubble.textContent = whispers[whisperIndex % whispers.length];
+            whisperIndex++;
+            whisperBubble.classList.add('show');
+            clearTimeout(whisperTimer);
+            whisperTimer = setTimeout(() => whisperBubble.classList.remove('show'), 3600);
+        });
+
+        document.getElementById('open-first-btn').addEventListener('click', () => {
+            document.getElementById('wishes-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        /* ============ 2. 3 WISH CARDS ============ */
+        const wishCards = document.querySelectorAll('.wish-card');
+        const wishDots = document.querySelectorAll('#wish-dots span');
+        const wishProgressText = document.getElementById('wish-progress-text');
+
+        wishCards.forEach((card, idx) => {
+            card.addEventListener('click', () => {
+                card.classList.add('opened');
+                const cta = card.querySelector('.wish-cta');
+                if (cta) cta.textContent = 'Đã mở ♡';
+                wishDots[idx]?.classList.add('active');
+                const count = document.querySelectorAll('.wish-card.opened').length;
+                wishProgressText.textContent = `Đã mở ${count}/3 điều ước dành cho mẹ`;
+            });
+        });
+
+        /* ============ 3. LETTER MODAL ============ */
+        const letterModal = document.getElementById('letter-modal');
+        function openLetter() {
+            letterModal.classList.add('open');
+            letterModal.setAttribute('aria-hidden', 'false');
+        }
+        function closeLetter() {
+            letterModal.classList.remove('open');
+            letterModal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.getElementById('open-envelope-btn').addEventListener('click', openLetter);
+        document.getElementById('open-letter-link').addEventListener('click', openLetter);
+        document.getElementById('close-letter-btn').addEventListener('click', closeLetter);
+        letterModal.addEventListener('click', (e) => {
+            if (e.target === letterModal) closeLetter();
+        });
+
+        /* ============ 4. FINAL 3-SCENE GALAXY EXPERIENCE ============ */
+        const galaxyEl = document.getElementById('galaxy-experience');
+        const canvas = document.getElementById('galaxy-canvas');
+        const ctx = canvas.getContext('2d');
+        const scenePills = document.querySelectorAll('.scene-pill');
+        const scenes = {
+            1: document.getElementById('g-scene-1'),
+            2: document.getElementById('g-scene-2'),
+            3: document.getElementById('g-scene-3')
+        };
+
+        let galaxyActive = false;
+        let currentScene = 1;
+        let candlesLit = true;
+        let rafId = null;
+        let W = 0, H = 0;
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Background stars
+        const stars = Array.from({ length: 180 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.6 + Math.random() * 1.8,
+            a: 0.25 + Math.random() * 0.7,
+            tw: Math.random() * Math.PI * 2
+        }));
+
+        // 2-tier particle cake points
+        const cakeParticles = [];
+        function buildCake() {
+            cakeParticles.length = 0;
+            // Lower tier
+            for (let i = 0; i < 420; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const rad = Math.sqrt(Math.random()) * 115;
+                const y = (Math.random() - 0.5) * 58;
+                cakeParticles.push({
+                    x: Math.cos(ang) * rad,
+                    y: y + 20,
+                    z: Math.sin(ang) * rad,
+                    c: i % 5 === 0 ? '#fff5f8' : '#f472b6',
+                    s: 1.5 + Math.random() * 1.8
+                });
+            }
+            // Upper tier
+            for (let i = 0; i < 280; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const rad = Math.sqrt(Math.random()) * 76;
+                const y = (Math.random() - 0.5) * 46;
+                cakeParticles.push({
+                    x: Math.cos(ang) * rad,
+                    y: y - 34,
+                    z: Math.sin(ang) * rad,
+                    c: i % 4 === 0 ? '#fde68a' : '#f9a8d4',
+                    s: 1.4 + Math.random() * 1.7
+                });
+            }
+            // Candles
+            [-28, 0, 28].forEach((cx) => {
+                for (let h = 0; h < 26; h++) {
+                    cakeParticles.push({
+                        x: cx + (Math.random() - 0.5) * 4,
+                        y: -58 - h * 1.3,
+                        z: (Math.random() - 0.5) * 4,
+                        c: '#fff7ed',
+                        s: 1.8
+                    });
+                }
+            });
+        }
+        buildCake();
+
+        // Orbit photos (replace src in assets/1.jpg ... assets/8.jpg)
+        const PHOTOS = [
+            { src: 'assets/1.jpg', caption: 'Mẹ luôn rạng rỡ và dịu dàng' },
+            { src: 'assets/2.jpg', caption: 'Chúc mẹ 31/12 thật ấm áp' },
+            { src: 'assets/3.jpg', caption: 'Nụ cười hiền hậu của mẹ' },
+            { src: 'assets/4.jpg', caption: 'Bình yên bên gia đình' },
+            { src: 'assets/5.jpg', caption: 'Khoảnh khắc đáng nhớ' },
+            { src: 'assets/6.jpg', caption: 'Sức khỏe dồi dào mỗi ngày' },
+            { src: 'assets/7.jpg', caption: 'Yêu thương trọn vẹn' },
+            { src: 'assets/8.jpg', caption: 'Tuổi mới thật nhiều niềm vui' }
+        ];
+
+        const orbitRing = document.getElementById('orbit-photo-ring');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        const photoCards = PHOTOS.map((p) => {
+            const card = document.createElement('div');
+            card.className = 'polaroid-card';
+            const img = document.createElement('img');
+            img.src = p.src;
+            img.alt = p.caption;
+            img.onerror = () => {
+                img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+                    `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="375" viewBox="0 0 300 375">
+                        <rect width="300" height="375" fill="#f8e8ee"/>
+                        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#b86c7c" font-family="Georgia" font-size="22">♡ ${p.caption}</text>
+                    </svg>`
+                );
+            };
+            const label = document.createElement('span');
+            label.textContent = p.caption;
+            card.appendChild(img);
+            card.appendChild(label);
+            card.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxCaption.textContent = p.caption;
+                lightbox.classList.add('open');
+            });
+            orbitRing.appendChild(card);
+            return card;
+        });
+
+        lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+        let t = 0;
+        function renderGalaxy() {
+            if (!galaxyActive) return;
+            t += 0.014;
+            ctx.clearRect(0, 0, W, H);
+
+            // Stars
+            stars.forEach((s) => {
+                const alpha = s.a * (0.65 + 0.35 * Math.sin(t * 2 + s.tw));
+                ctx.fillStyle = `rgba(255, 240, 248, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Scene 2: Particle Cake
+            if (currentScene === 2) {
+                const cx = W * 0.5;
+                const cy = H * 0.44;
+                const scale = Math.min(1.05, W / 560);
+                const rot = t * 0.55;
+                const cosR = Math.cos(rot);
+                const sinR = Math.sin(rot);
+
+                cakeParticles.forEach((p) => {
+                    const rx = p.x * cosR - p.z * sinR;
+                    const rz = p.x * sinR + p.z * cosR;
+                    const persp = 420 / (420 + rz);
+                    const sx = cx + rx * persp * scale;
+                    const sy = cy + (p.y + rz * 0.2) * persp * scale;
+                    ctx.fillStyle = p.c;
+                    ctx.globalAlpha = Math.max(0.25, Math.min(1, persp));
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, p.s * persp, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Candle flames
+                if (candlesLit) {
+                    [-28, 0, 28].forEach((fx) => {
+                        const rx = fx * cosR;
+                        const rz = fx * sinR;
+                        const persp = 420 / (420 + rz);
+                        const sx = cx + rx * persp * scale;
+                        const sy = cy + (-98 + Math.sin(t * 14 + fx) * 2.5 + rz * 0.2) * persp * scale;
+                        const grad = ctx.createRadialGradient(sx, sy, 1, sx, sy, 18);
+                        grad.addColorStop(0, 'rgba(255, 250, 210, 1)');
+                        grad.addColorStop(0.4, 'rgba(251, 146, 60, 0.85)');
+                        grad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.globalAlpha = 1;
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, 18, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            // Scene 3: Orbiting Photos
+            if (currentScene === 3) {
+                const radiusX = Math.min(340, W * 0.36);
+                const radiusZ = Math.min(260, W * 0.28);
+                const total = photoCards.length;
+                photoCards.forEach((card, i) => {
+                    const ang = t * 0.48 + (i * Math.PI * 2) / total;
+                    const x = Math.cos(ang) * radiusX;
+                    const z = Math.sin(ang) * radiusZ;
+                    const y = Math.sin(ang * 2) * 34 - 18;
+                    const depth = (z + radiusZ) / (radiusZ * 2); // 0..1
+                    const sc = 0.62 + depth * 0.46;
+                    card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${y}px, 0) scale(${sc})`;
+                    card.style.zIndex = Math.round(depth * 100);
+                    card.style.opacity = (0.42 + depth * 0.58).toFixed(2);
+                });
+            }
+
+            rafId = requestAnimationFrame(renderGalaxy);
+        }
+
+        function goToScene(num) {
+            currentScene = num;
+            Object.entries(scenes).forEach(([k, el]) => {
+                el.classList.toggle('active', Number(k) === num);
+            });
+            scenePills.forEach((btn) => {
+                btn.classList.toggle('active', Number(btn.dataset.scene) === num);
+            });
+            if (num === 1) {
+                const bar = document.getElementById('g-progress-bar');
+                bar.style.width = '0%';
+                requestAnimationFrame(() => { bar.style.width = '100%'; });
+            }
+        }
+
+        function openGalaxy() {
+            closeLetter();
+            galaxyEl.classList.add('active');
+            galaxyEl.setAttribute('aria-hidden', 'false');
+            galaxyActive = true;
+            goToScene(1);
+            cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(renderGalaxy);
+        }
+
+        function closeGalaxy() {
+            galaxyEl.classList.remove('active');
+            galaxyEl.setAttribute('aria-hidden', 'true');
+            galaxyActive = false;
+            cancelAnimationFrame(rafId);
+        }
+
+        document.getElementById('open-galaxy-btn').addEventListener('click', openGalaxy);
+        document.getElementById('close-galaxy-btn').addEventListener('click', closeGalaxy);
+        document.getElementById('to-scene-2-btn').addEventListener('click', () => goToScene(2));
+        document.getElementById('to-scene-3-btn').addEventListener('click', () => goToScene(3));
+        scenePills.forEach((btn) => {
+            btn.addEventListener('click', () => goToScene(Number(btn.dataset.scene)));
+        });
+
+        document.getElementById('blow-candle-btn').addEventListener('click', () => {
+            candlesLit = !candlesLit;
+            document.getElementById('blow-candle-btn').textContent = candlesLit ? '🕯 Thổi nến' : '✨ Thắp lại nến';
+            document.getElementById('cake-wish-text').textContent = candlesLit
+                ? 'Chúc mọi điều ước của Mẹ sẽ luôn thành hiện thực nhé!'
+                : 'Điều ước ngày 31/12 đã được gửi vào bầu trời sao rồi ✨';
+        });
+    </script>
+</body>
+</html>
