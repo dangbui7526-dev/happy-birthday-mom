@@ -24,7 +24,7 @@
         html, body {
             width: 100%;
             height: 100%;
-            overflow: hidden; /* Khong dung cuon hay keo len */
+            overflow: hidden;
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: linear-gradient(180deg, var(--bg-cream) 0%, #f5ece3 45%, #efe3d7 100%);
             color: var(--text-dark);
@@ -32,7 +32,7 @@
 
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-        /* Thanh dieu huong theo o thao tac (khong cuon) */
+        /* Thanh dieu huong tu nhien (khong ghi "Canh 1/2/3") */
         .stage-nav {
             position: fixed;
             top: 18px;
@@ -48,6 +48,11 @@
             backdrop-filter: blur(10px);
             border: 1px solid var(--border-soft);
             box-shadow: 0 10px 28px rgba(94, 27, 43, 0.08);
+            transition: background 0.35s ease, border-color 0.35s ease;
+        }
+        body.in-galaxy .stage-nav {
+            background: rgba(28, 16, 36, 0.72);
+            border-color: rgba(255, 200, 224, 0.22);
         }
 
         .stage-step {
@@ -63,13 +68,10 @@
             transition: background 0.25s ease, color 0.25s ease;
             white-space: nowrap;
         }
+        body.in-galaxy .stage-step { color: rgba(255, 232, 242, 0.74); }
+        .stage-step.active { background: var(--burgundy); color: #fff8f5; }
+        body.in-galaxy .stage-step.active { background: linear-gradient(135deg, #d87a90, #8a2c44); color: #fff8f5; }
 
-        .stage-step.active {
-            background: var(--burgundy);
-            color: #fff8f5;
-        }
-
-        /* Cac o / canh thao tac chuyen doi bang animation */
         .stage-panel {
             position: fixed;
             inset: 0;
@@ -85,7 +87,6 @@
                         transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
                         visibility 0s linear 0.48s;
         }
-
         .stage-panel.active {
             opacity: 1;
             visibility: visible;
@@ -110,330 +111,129 @@
         .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--rose-deep); opacity: 0.7; }
 
         .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 14px 26px;
-            background: var(--burgundy);
-            color: #fff8f5;
-            border: none;
-            border-radius: 6px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 12px 28px rgba(122, 38, 58, 0.22);
+            display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px;
+            background: var(--burgundy); color: #fff8f5; border: none; border-radius: 6px;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; box-shadow: 0 12px 28px rgba(122, 38, 58, 0.22);
             transition: transform 0.22s ease, background 0.22s ease;
         }
         .btn-primary:hover { background: var(--burgundy-dark); transform: translateY(-2px); }
 
         .btn-ghost {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 20px;
-            background: transparent;
-            color: var(--burgundy);
-            border: 1px solid rgba(122, 38, 58, 0.28);
-            border-radius: 6px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.86rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.22s ease;
+            display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;
+            background: transparent; color: var(--burgundy); border: 1px solid rgba(122, 38, 58, 0.28);
+            border-radius: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.86rem; font-weight: 600;
+            cursor: pointer; transition: background 0.22s ease;
         }
         .btn-ghost:hover { background: rgba(122, 38, 58, 0.06); }
 
         /* ================= O 1: HERO & TRAI TIM DAP ================= */
         .hero-box {
-            width: 100%;
-            max-width: 1180px;
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: clamp(28px, 5vw, 72px);
-            align-items: center;
+            width: 100%; max-width: 1180px; display: grid;
+            grid-template-columns: 1.05fr 0.95fr; gap: clamp(28px, 5vw, 72px); align-items: center;
         }
-
-        .hero-title {
-            font-size: clamp(3.1rem, 6.8vw, 5.8rem);
-            line-height: 0.96;
-            font-weight: 600;
-            color: var(--burgundy);
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-        }
+        .hero-title { font-size: clamp(3.1rem, 6.8vw, 5.8rem); line-height: 0.96; font-weight: 600; color: var(--burgundy); letter-spacing: -1px; margin-bottom: 20px; }
         .hero-desc { font-size: 0.96rem; color: var(--text-muted); max-width: 400px; margin-bottom: 26px; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-        .heart-stage {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .orbit-wrap {
-            position: relative;
-            width: min(420px, 84vw);
-            aspect-ratio: 1 / 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .orbit-ring {
-            position: absolute;
-            inset: 5%;
-            border-radius: 50%;
-            border: 1px dashed rgba(184, 108, 124, 0.36);
-            animation: slowSpin 36s linear infinite;
-            pointer-events: none;
-        }
-        .orbit-ring.inner {
-            inset: 15%;
-            border-style: solid;
-            border-color: rgba(184, 108, 124, 0.16);
-            animation-direction: reverse;
-            animation-duration: 26s;
-        }
+        .heart-stage { position: relative; display: flex; align-items: center; justify-content: center; }
+        .orbit-wrap { position: relative; width: min(420px, 84vw); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+        .orbit-ring { position: absolute; inset: 5%; border-radius: 50%; border: 1px dashed rgba(184, 108, 124, 0.36); animation: slowSpin 36s linear infinite; pointer-events: none; }
+        .orbit-ring.inner { inset: 15%; border-style: solid; border-color: rgba(184, 108, 124, 0.16); animation-direction: reverse; animation-duration: 26s; }
         @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
         .whisper-bubble {
-            position: absolute;
-            top: -4px;
-            left: 50%;
-            transform: translateX(-50%) translateY(10px);
-            background: rgba(255, 252, 249, 0.96);
-            border: 1px solid var(--border-soft);
-            padding: 12px 20px;
-            border-radius: 12px;
-            box-shadow: 0 12px 30px rgba(94, 27, 43, 0.12);
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.12rem;
-            color: var(--burgundy);
-            width: min(320px, 92%);
-            text-align: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.32s ease, transform 0.32s ease;
-            z-index: 6;
+            position: absolute; top: -4px; left: 50%; transform: translateX(-50%) translateY(10px);
+            background: rgba(255, 252, 249, 0.96); border: 1px solid var(--border-soft); padding: 12px 20px;
+            border-radius: 12px; box-shadow: 0 12px 30px rgba(94, 27, 43, 0.12); font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 1.12rem; color: var(--burgundy); width: min(320px, 92%);
+            text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.32s ease, transform 0.32s ease; z-index: 6;
         }
         .whisper-bubble.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        .heart-btn {
-            position: relative;
-            z-index: 4;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            padding: 16px;
-        }
+        .heart-btn { position: relative; z-index: 4; background: transparent; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+        .heart-svg { width: clamp(160px, 23vw, 215px); height: auto; filter: drop-shadow(0 18px 34px rgba(184, 108, 124, 0.28)); transform-origin: center; }
+        .heart-btn.beating .heart-svg { animation: lubDub 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes lubDub { 0% { transform: scale(1); } 18% { transform: scale(1.22); } 34% { transform: scale(0.96); } 55% { transform: scale(1.16); } 100% { transform: scale(1); } }
+        .pulse-wave { position: absolute; top: 44%; left: 50%; width: 150px; height: 150px; border-radius: 50%; border: 2px solid rgba(184, 108, 124, 0.55); transform: translate(-50%, -50%) scale(0.6); opacity: 0; pointer-events: none; }
+        .heart-btn.beating .pulse-wave { animation: waveOut 0.8s ease-out; }
+        @keyframes waveOut { 0% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.65); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); } }
+        .heart-hint { font-size: 0.72rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--text-muted); text-align: center; line-height: 1.5; }
 
-        .heart-svg {
-            width: clamp(160px, 23vw, 215px);
-            height: auto;
-            filter: drop-shadow(0 18px 34px rgba(184, 108, 124, 0.28));
-            transform-origin: center;
-        }
-
-        /* Nhip dap khi cham vao trai tim */
-        .heart-btn.beating .heart-svg {
-            animation: lubDub 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        @keyframes lubDub {
-            0%   { transform: scale(1); }
-            18%  { transform: scale(1.22); }
-            34%  { transform: scale(0.96); }
-            55%  { transform: scale(1.16); }
-            100% { transform: scale(1); }
-        }
-
-        .pulse-wave {
-            position: absolute;
-            top: 44%;
-            left: 50%;
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 2px solid rgba(184, 108, 124, 0.55);
-            transform: translate(-50%, -50%) scale(0.6);
-            opacity: 0;
-            pointer-events: none;
-        }
-        .heart-btn.beating .pulse-wave {
-            animation: waveOut 0.8s ease-out;
-        }
-        @keyframes waveOut {
-            0%   { opacity: 0.75; transform: translate(-50%, -50%) scale(0.65); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); }
-        }
-
-        .heart-hint {
-            font-size: 0.72rem;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            text-align: center;
-            line-height: 1.5;
-        }
-
-        /* ================= O 2: 3 DIEU UOC (CHUYEN O, KHONG CUON) ================= */
-        .panel-inner {
-            width: 100%;
-            max-width: 1140px;
-        }
-
-        .panel-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 28px;
-        }
-
-        .panel-title {
-            font-size: clamp(2.1rem, 4.2vw, 3.3rem);
-            line-height: 1.06;
-            color: var(--burgundy);
-            font-weight: 600;
-        }
+        /* ================= O 2: 3 DIEU UOC ================= */
+        .panel-inner { width: 100%; max-width: 1140px; }
+        .panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+        .panel-title { font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.06; color: var(--burgundy); font-weight: 600; }
         .panel-title em { font-style: italic; font-weight: 500; }
 
-        .wishes-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .wish-card {
-            position: relative;
-            background: var(--paper);
-            border: 1px solid var(--border-soft);
-            border-radius: 12px;
-            padding: 28px 24px 24px;
-            min-height: 265px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-        }
+        .wishes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .wish-card { position: relative; background: var(--paper); border: 1px solid var(--border-soft); border-radius: 12px; padding: 28px 24px 24px; min-height: 265px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease; }
         .wish-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(122, 38, 58, 0.09); }
         .wish-card.pop { animation: cardPop 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
-        @keyframes cardPop {
-            0% { transform: scale(0.96); }
-            55% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
+        @keyframes cardPop { 0% { transform: scale(0.96); } 55% { transform: scale(1.03); } 100% { transform: scale(1); } }
         .wish-card.opened { background: #fffdfb; border-color: rgba(122, 38, 58, 0.36); }
-
         .wish-num { position: absolute; top: 20px; right: 20px; font-size: 0.72rem; font-weight: 600; color: #b79aa1; }
         .wish-icon { font-size: 1.85rem; margin-bottom: 14px; color: var(--rose-deep); }
         .wish-card h3 { font-size: 1.65rem; color: var(--burgundy); margin-bottom: 10px; }
-        .wish-body {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            line-height: 1.68;
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, opacity 0.32s ease;
-        }
+        .wish-body { font-size: 0.9rem; color: var(--text-muted); line-height: 1.68; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.32s ease; }
         .wish-card.opened .wish-body { max-height: 190px; opacity: 1; margin-bottom: 10px; }
         .wish-cta { font-size: 0.78rem; font-weight: 600; color: var(--rose-deep); }
-
-        .panel-footer {
-            margin-top: 26px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
+        .panel-footer { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
         .wish-progress { font-size: 0.84rem; color: #8f7279; display: flex; align-items: center; gap: 10px; }
         .dots { display: inline-flex; gap: 6px; }
         .dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(122, 38, 58, 0.2); transition: transform 0.25s ease, background 0.25s ease; }
         .dots span.active { background: var(--burgundy); transform: scale(1.25); }
 
         /* ================= O 3: PHONG THU ================= */
-        .envelope-box {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: clamp(28px, 6vw, 72px);
-            align-items: center;
-        }
-        .envelope-card {
-            position: relative;
-            width: min(360px, 86vw);
-            height: 238px;
-            margin: 0 auto;
-            background: linear-gradient(145deg, #f3e6d8, #ead8c5);
-            border-radius: 10px;
-            box-shadow: 0 24px 55px rgba(94, 27, 43, 0.14);
-            cursor: pointer;
-            overflow: hidden;
-            border: 1px solid rgba(122, 38, 58, 0.12);
-            transition: transform 0.3s ease;
-        }
+        .envelope-box { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
+        .envelope-card { position: relative; width: min(360px, 86vw); height: 238px; margin: 0 auto; background: linear-gradient(145deg, #f3e6d8, #ead8c5); border-radius: 10px; box-shadow: 0 24px 55px rgba(94, 27, 43, 0.14); cursor: pointer; overflow: hidden; border: 1px solid rgba(122, 38, 58, 0.12); transition: transform 0.3s ease; }
         .envelope-card:hover { transform: translateY(-6px) rotate(-1deg); }
         .env-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: linear-gradient(180deg, #f8eee3 0%, #e9d6c2 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); z-index: 2; }
         .wax-seal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -44%); width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9b374f, #6e1e30); color: #f8e5ea; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; z-index: 3; }
         .env-label { position: absolute; bottom: 20px; left: 24px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.35rem; color: var(--burgundy); z-index: 3; }
 
         /* ================= O 4: LA THU ================= */
-        .letter-card {
-            width: min(660px, 100%);
-            max-height: calc(100vh - 130px);
-            overflow-y: auto;
-            background: var(--paper);
-            border: 1px solid var(--border-soft);
-            border-radius: 12px;
-            padding: clamp(24px, 4.5vw, 46px);
-            box-shadow: 0 24px 60px rgba(38, 12, 18, 0.12);
-        }
+        .letter-card { width: min(660px, 100%); max-height: calc(100vh - 130px); overflow-y: auto; background: var(--paper); border: 1px solid var(--border-soft); border-radius: 12px; padding: clamp(24px, 4.5vw, 46px); box-shadow: 0 24px 60px rgba(38, 12, 18, 0.12); }
         .letter-card h2 { font-size: clamp(2rem, 4vw, 2.7rem); color: var(--burgundy); margin-bottom: 16px; }
         .letter-card p { font-size: 0.96rem; color: #4f3138; line-height: 1.82; margin-bottom: 14px; }
         .letter-sign { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.28rem; color: var(--burgundy); margin: 16px 0 24px; }
         .letter-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-        /* ================= O 5: 3 CANH GALAXY (DEN LONG / BANH KEM / XEM ANH) ================= */
+        /* ================= O 5: PHAN CUOI HOA NHIP VOI BUC THU ================= */
         .galaxy-panel {
             padding: 0;
-            background: radial-gradient(circle at 50% 45%, #1d1024 0%, #0d0713 55%, #050308 100%);
+            background: radial-gradient(circle at 50% 42%, #2b1424 0%, #160a15 58%, #09040a 100%);
             color: #fff6fa;
         }
         #galaxy-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
         .galaxy-subbar {
             position: absolute;
-            top: 68px;
+            bottom: 22px;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 12;
+            z-index: 14;
             display: flex;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(34, 18, 30, 0.76);
             backdrop-filter: blur(10px);
             padding: 5px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(244, 214, 204, 0.24);
         }
         .scene-pill {
             border: none;
             background: transparent;
-            color: rgba(255, 240, 245, 0.72);
+            color: rgba(252, 236, 232, 0.76);
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.76rem;
             font-weight: 600;
             padding: 6px 14px;
             border-radius: 999px;
             cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease;
         }
-        .scene-pill.active { background: linear-gradient(135deg, #f472b6, #be185d); color: #fff; }
+        .scene-pill.active { background: #e6c7b8; color: #4a1826; }
 
         .g-scene {
             position: absolute;
@@ -443,38 +243,95 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 118px 20px 56px;
+            padding: 78px 20px 76px;
             opacity: 0;
             pointer-events: none;
-            transform: scale(0.96);
+            transform: scale(0.97);
             transition: opacity 0.45s ease, transform 0.45s ease;
         }
         .g-scene.active { opacity: 1; pointer-events: auto; transform: scale(1); }
 
+        /* Den long dong dieu voi bang mau kem - hong ruou */
         .lantern-wrap { width: 92px; height: 114px; margin-bottom: 18px; animation: lanternFloat 3.4s ease-in-out infinite; }
         @keyframes lanternFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-        .lantern-body { width: 82px; height: 98px; margin: 0 auto; border-radius: 38px 38px 28px 28px; background: radial-gradient(circle at 50% 65%, #fff3d6 0%, #f9a8d4 42%, #be185d 95%); box-shadow: 0 0 42px rgba(244, 114, 182, 0.72); }
+        .lantern-body {
+            width: 82px; height: 98px; margin: 0 auto; border-radius: 38px 38px 28px 28px;
+            background: radial-gradient(circle at 50% 65%, #fff6ec 0%, #eab6c0 45%, #8a2c44 96%);
+            box-shadow: 0 0 42px rgba(230, 180, 190, 0.55);
+        }
 
-        .g-card { width: min(450px, 92vw); background: rgba(25, 14, 34, 0.74); backdrop-filter: blur(14px); border: 1px solid rgba(255, 194, 224, 0.28); border-radius: 20px; padding: 26px; text-align: center; }
-        .g-card h2 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; margin-bottom: 10px; }
-        .g-card p { font-size: 0.92rem; color: rgba(255, 236, 245, 0.86); margin-bottom: 18px; }
-        .g-btn { border: none; border-radius: 999px; padding: 12px 24px; background: linear-gradient(135deg, #ec4899, #9d174d); color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+        .g-card {
+            width: min(460px, 92vw);
+            background: rgba(252, 248, 244, 0.94);
+            color: #3f2229;
+            border: 1px solid rgba(122, 38, 58, 0.22);
+            border-radius: 14px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+        }
+        .g-card h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); color: var(--burgundy); margin-bottom: 10px; }
+        .g-card p { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.72; }
+        .g-btn {
+            border: none; border-radius: 8px; padding: 12px 24px;
+            background: var(--burgundy); color: #fff8f5;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.86rem; font-weight: 600;
+            cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .g-btn:hover { background: var(--burgundy-dark); transform: translateY(-1px); }
 
-        .cake-scene-inner { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 100%; }
-        .cake-wish-box { max-width: 440px; text-align: center; background: rgba(24, 12, 34, 0.68); border: 1px solid rgba(255, 194, 224, 0.26); border-radius: 16px; padding: 14px 20px; margin-bottom: 14px; }
-        .cake-wish-box p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: #ffe4f0; }
-        .cake-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        /* Banh kem sinh nhat chi tiet, bay nhe */
+        .cake-scene-inner {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            width: 100%;
+            max-width: 680px;
+        }
+        .cake-letter-note {
+            text-align: center;
+            background: rgba(252, 248, 244, 0.92);
+            color: #3f2229;
+            border: 1px solid rgba(122, 38, 58, 0.2);
+            border-radius: 12px;
+            padding: 16px 24px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+            max-width: 500px;
+        }
+        .cake-letter-note p {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.24rem;
+            color: var(--burgundy);
+            line-height: 1.45;
+        }
+        .cake-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+        .cake-btn-soft {
+            background: rgba(252, 248, 244, 0.16);
+            color: #fff6ec;
+            border: 1px solid rgba(252, 248, 244, 0.34);
+        }
 
+        /* Album anh bay xoay */
         .orbit-photos-stage { position: relative; width: 100%; height: 100%; perspective: 1100px; display: flex; align-items: center; justify-content: center; }
         .orbit-photo-ring { position: relative; width: 10px; height: 10px; transform-style: preserve-3d; }
-        .polaroid-card { position: absolute; top: 50%; left: 50%; width: clamp(124px, 15vw, 172px); padding: 8px 8px 22px; background: #fffdfb; border-radius: 6px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5); cursor: pointer; }
+        .polaroid-card { position: absolute; top: 50%; left: 50%; width: clamp(124px, 15vw, 172px); padding: 8px 8px 22px; background: #fcf8f4; border-radius: 6px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5); cursor: pointer; transform-origin: center center; }
         .polaroid-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; display: block; background: #f4e6ea; }
         .polaroid-card span { display: block; margin-top: 7px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.88rem; color: #4f2b35; text-align: center; }
 
         .lightbox { position: fixed; inset: 0; z-index: 150; background: rgba(10, 5, 14, 0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
         .lightbox.open { opacity: 1; pointer-events: auto; }
         .lightbox img { max-width: min(90vw, 520px); max-height: 70vh; border-radius: 12px; }
-        .lightbox p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: #ffe4f0; }
+        .lightbox p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; color: #fff6ec; }
 
         @media (max-width: 860px) {
             .hero-box, .envelope-box { grid-template-columns: 1fr; }
@@ -484,16 +341,15 @@
     </style>
 </head>
 <body>
-    <!-- Thanh chuyen o thao tac (khong cuon) -->
-    <nav class="stage-nav" aria-label="Chuyển ô thao tác">
+    <nav class="stage-nav" aria-label="Điều hướng">
         <button class="stage-step active" data-panel="hero" type="button">Trái tim</button>
         <button class="stage-step" data-panel="wishes" type="button">3 lời chúc</button>
         <button class="stage-step" data-panel="envelope" type="button">Phong thư</button>
         <button class="stage-step" data-panel="letter" type="button">Lá thư</button>
-        <button class="stage-step" data-panel="galaxy" type="button">3 cảnh ảnh</button>
+        <button class="stage-step" data-panel="galaxy" type="button">Kỷ niệm</button>
     </nav>
 
-    <!-- O 1: HERO + TRAI TIM DAP -->
+    <!-- 1. HERO + TRAI TIM DAP -->
     <section class="stage-panel active" id="panel-hero">
         <div class="hero-box">
             <div>
@@ -505,7 +361,6 @@
                     <button class="btn-ghost" id="go-envelope-btn" type="button">Tới phong thư</button>
                 </div>
             </div>
-
             <div class="heart-stage">
                 <div class="orbit-wrap">
                     <div class="orbit-ring"></div>
@@ -524,69 +379,34 @@
         </div>
     </section>
 
-    <!-- O 2: 3 DIEU UOC -->
+    <!-- 2. 3 DIEU UOC -->
     <section class="stage-panel" id="panel-wishes">
         <div class="panel-inner">
             <div class="panel-head">
                 <div>
-                    <div class="eyebrow">01 / NHỮNG ĐIỀU CON MONG</div>
+                    <div class="eyebrow">NHỮNG ĐIỀU CON MONG</div>
                     <h2 class="panel-title">Chẳng mong gì lớn lao,<br>chỉ mong mẹ <em>an vui</em>.</h2>
                 </div>
                 <button class="btn-ghost" data-goto="hero" type="button">← Trái tim</button>
             </div>
-
             <div class="wishes-grid">
-                <article class="wish-card">
-                    <div>
-                        <span class="wish-num">01</span>
-                        <div class="wish-icon">☕</div>
-                        <h3>Một chút bình yên</h3>
-                        <p class="wish-body">Mong mẹ có những buổi sáng thong thả, một tách trà ấm và những ngày không phải lo nghĩ quá nhiều.</p>
-                    </div>
-                    <div class="wish-cta">Chạm để mở →</div>
-                </article>
-                <article class="wish-card">
-                    <div>
-                        <span class="wish-num">02</span>
-                        <div class="wish-icon">✿</div>
-                        <h3>Thật nhiều sức khỏe</h3>
-                        <p class="wish-body">Mong mẹ ăn ngon, ngủ sâu, luôn khỏe mạnh để những chuyến đi cùng nhau còn thật nhiều ở phía trước.</p>
-                    </div>
-                    <div class="wish-cta">Chạm để mở →</div>
-                </article>
-                <article class="wish-card">
-                    <div>
-                        <span class="wish-num">03</span>
-                        <div class="wish-icon">❋</div>
-                        <h3>Niềm vui mỗi ngày</h3>
-                        <p class="wish-body">Mong mẹ cười nhiều hơn, làm những điều mẹ thích. Mẹ luôn xứng đáng được yêu thương.</p>
-                    </div>
-                    <div class="wish-cta">Chạm để mở →</div>
-                </article>
+                <article class="wish-card"><div><span class="wish-num">01</span><div class="wish-icon">☕</div><h3>Một chút bình yên</h3><p class="wish-body">Mong mẹ có những buổi sáng thong thả, một tách trà ấm và những ngày không phải lo nghĩ quá nhiều.</p></div><div class="wish-cta">Chạm để mở →</div></article>
+                <article class="wish-card"><div><span class="wish-num">02</span><div class="wish-icon">✿</div><h3>Thật nhiều sức khỏe</h3><p class="wish-body">Mong mẹ ăn ngon, ngủ sâu, luôn khỏe mạnh để những chuyến đi cùng nhau còn thật nhiều ở phía trước.</p></div><div class="wish-cta">Chạm để mở →</div></article>
+                <article class="wish-card"><div><span class="wish-num">03</span><div class="wish-icon">❋</div><h3>Niềm vui mỗi ngày</h3><p class="wish-body">Mong mẹ cười nhiều hơn, làm những điều mẹ thích. Mẹ luôn xứng đáng được yêu thương.</p></div><div class="wish-cta">Chạm để mở →</div></article>
             </div>
-
             <div class="panel-footer">
-                <div class="wish-progress">
-                    <span class="dots" id="wish-dots"><span></span><span></span><span></span></span>
-                    <span id="wish-progress-text">Đã mở 0/3 điều ước dành cho mẹ</span>
-                </div>
+                <div class="wish-progress"><span class="dots" id="wish-dots"><span></span><span></span><span></span></span><span id="wish-progress-text">Đã mở 0/3 điều ước dành cho mẹ</span></div>
                 <button class="btn-primary" id="go-envelope-from-wishes" type="button">Tiếp tục tới phong thư <span>→</span></button>
             </div>
         </div>
     </section>
 
-    <!-- O 3: PHONG THU -->
+    <!-- 3. PHONG THU -->
     <section class="stage-panel" id="panel-envelope">
         <div class="panel-inner envelope-box">
+            <div><div class="envelope-card" id="envelope-card" role="button" tabindex="0"><div class="env-flap"></div><div class="wax-seal">♡</div><div class="env-label">Gửi Mẹ • 31/12</div></div></div>
             <div>
-                <div class="envelope-card" id="envelope-card" role="button" tabindex="0">
-                    <div class="env-flap"></div>
-                    <div class="wax-seal">♡</div>
-                    <div class="env-label">Gửi Mẹ • 31/12</div>
-                </div>
-            </div>
-            <div>
-                <div class="eyebrow">02 / NHỮNG LỜI CHƯA NÓI</div>
+                <div class="eyebrow">NHỮNG LỜI CHƯA NÓI</div>
                 <h2 class="panel-title">Một lá thư nhỏ.<br>Một tình yêu <em>rất lớn</em>.</h2>
                 <p class="hero-desc" style="margin-top:14px;">Chạm vào phong thư để mở bức thư ngày 31/12 của con.</p>
                 <div class="hero-actions">
@@ -597,7 +417,7 @@
         </div>
     </section>
 
-    <!-- O 4: LA THU -->
+    <!-- 4. LA THU -->
     <section class="stage-panel" id="panel-letter">
         <article class="letter-card">
             <div class="eyebrow">31 THÁNG 12 • GỬI TỪ TRÁI TIM</div>
@@ -606,37 +426,39 @@
             <p>Con có thể không nói điều này mỗi ngày, nhưng con luôn thấy mình may mắn vì được làm con của mẹ.</p>
             <div class="letter-sign">Thương mẹ thật nhiều,<br>con</div>
             <div class="letter-actions">
-                <button class="btn-primary" id="go-galaxy-btn" type="button">Xem 3 cảnh album ảnh <span>→</span></button>
+                <button class="btn-primary" id="go-galaxy-btn" type="button">Gửi lời chúc & xem ảnh <span>→</span></button>
                 <button class="btn-ghost" data-goto="envelope" type="button">← Phong thư</button>
             </div>
         </article>
     </section>
 
-    <!-- O 5: 3 CANH GALAXY -->
+    <!-- 5. PHAN CUOI (DEN LONG / BANH KEM CHI TIET / ALBUM BAY) -->
     <section class="stage-panel galaxy-panel" id="panel-galaxy">
         <canvas id="galaxy-canvas"></canvas>
         <div class="galaxy-subbar">
-            <button class="scene-pill active" data-scene="1" type="button">1. Đèn lồng</button>
-            <button class="scene-pill" data-scene="2" type="button">2. Bánh kem</button>
-            <button class="scene-pill" data-scene="3" type="button">3. Xem ảnh</button>
+            <button class="scene-pill active" data-scene="1" type="button">Đèn lồng</button>
+            <button class="scene-pill" data-scene="2" type="button">Bánh sinh nhật</button>
+            <button class="scene-pill" data-scene="3" type="button">Album ảnh</button>
         </div>
 
         <div class="g-scene active" id="g-scene-1">
             <div class="lantern-wrap"><div class="lantern-body"></div></div>
             <div class="g-card">
-                <div class="eyebrow" style="justify-content:center;color:#f9a8d4;">31 THÁNG 12 • CẢNH 1</div>
+                <div class="eyebrow" style="justify-content:center;">31 THÁNG 12 • GỬI MẸ</div>
                 <h2>Chúc Mừng Sinh Nhật Mẹ</h2>
-                <p>Giữa bầu trời đầy sao cuối năm, con gửi đến mẹ một chiếc đèn lồng sáng ấm với tất cả bình yên.</p>
-                <button class="g-btn" id="to-scene-2" type="button">Chuyển sang bánh kem →</button>
+                <p>Giữa đêm cuối năm dịu dàng, con thắp một chiếc đèn nhỏ mang theo lòng biết ơn và lời chúc mẹ luôn an nhiên.</p>
+                <button class="g-btn" id="to-scene-2" type="button">Thắp bánh sinh nhật →</button>
             </div>
         </div>
 
         <div class="g-scene" id="g-scene-2">
             <div class="cake-scene-inner">
-                <div class="cake-wish-box"><p id="cake-wish-text">Chúc mọi điều ước của Mẹ sẽ luôn thành hiện thực nhé!</p></div>
-                <div class="cake-actions">
-                    <button class="g-btn" id="blow-candle-btn" type="button">🕯 Thổi nến</button>
-                    <button class="g-btn" id="to-scene-3" type="button" style="background:rgba(255,255,255,0.16);">Chuyển sang xem ảnh →</button>
+                <div class="cake-letter-note">
+                    <p id="cake-wish-text">“Mong mẹ có những buổi sáng thong thả, ăn ngon ngủ sâu và luôn mỉm cười.”</p>
+                </div>
+                <div class="cake-controls">
+                    <button class="g-btn" id="blow-candle-btn" type="button">🕯 Thổi nến & gửi ước nguyện</button>
+                    <button class="g-btn cake-btn-soft" id="to-scene-3" type="button">Xem ảnh kỷ niệm →</button>
                 </div>
             </div>
         </div>
@@ -663,6 +485,7 @@
             Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === name));
             navSteps.forEach((btn) => btn.classList.toggle('active', btn.dataset.panel === name));
             galaxyActive = (name === 'galaxy');
+            document.body.classList.toggle('in-galaxy', galaxyActive);
             if (galaxyActive) {
                 resizeCanvas();
                 cancelAnimationFrame(rafId);
@@ -681,7 +504,7 @@
         document.getElementById('open-letter-btn').addEventListener('click', () => goPanel('letter'));
         document.getElementById('go-galaxy-btn').addEventListener('click', () => { goScene(1); goPanel('galaxy'); });
 
-        // Trai tim dap + loi nhan
+        // Trai tim dap
         const whispers = [
             "Mẹ không cần làm gì cả. Hôm nay, chỉ cần nhận yêu thương thôi.",
             "Cảm ơn mẹ vì luôn là nơi bình yên nhất để con trở về.",
@@ -690,19 +513,12 @@
         let wIdx = 0, wTimer = null, beatTimer = null;
         const heartBtn = document.getElementById('heart-btn');
         const whisperBubble = document.getElementById('whisper-bubble');
-
         heartBtn.addEventListener('click', () => {
-            heartBtn.classList.remove('beating');
-            void heartBtn.offsetWidth;
-            heartBtn.classList.add('beating');
-            clearTimeout(beatTimer);
-            beatTimer = setTimeout(() => heartBtn.classList.remove('beating'), 820);
-
-            whisperBubble.textContent = whispers[wIdx % whispers.length];
-            wIdx++;
+            heartBtn.classList.remove('beating'); void heartBtn.offsetWidth; heartBtn.classList.add('beating');
+            clearTimeout(beatTimer); beatTimer = setTimeout(() => heartBtn.classList.remove('beating'), 820);
+            whisperBubble.textContent = whispers[wIdx % whispers.length]; wIdx++;
             whisperBubble.classList.add('show');
-            clearTimeout(wTimer);
-            wTimer = setTimeout(() => whisperBubble.classList.remove('show'), 3600);
+            clearTimeout(wTimer); wTimer = setTimeout(() => whisperBubble.classList.remove('show'), 3600);
         });
 
         // 3 dieu uoc
@@ -711,10 +527,7 @@
         const wishProgressText = document.getElementById('wish-progress-text');
         wishCards.forEach((card, idx) => {
             card.addEventListener('click', () => {
-                card.classList.add('opened');
-                card.classList.remove('pop');
-                void card.offsetWidth;
-                card.classList.add('pop');
+                card.classList.add('opened'); card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
                 card.querySelector('.wish-cta').textContent = 'Đã mở ♡';
                 wishDots[idx]?.classList.add('active');
                 const count = document.querySelectorAll('.wish-card.opened').length;
@@ -722,15 +535,11 @@
             });
         });
 
-        // Galaxy 3 canh
+        // Galaxy + Banh kem chi tiet
         const canvas = document.getElementById('galaxy-canvas');
         const ctx = canvas.getContext('2d');
         const scenePills = document.querySelectorAll('.scene-pill');
-        const gScenes = {
-            1: document.getElementById('g-scene-1'),
-            2: document.getElementById('g-scene-2'),
-            3: document.getElementById('g-scene-3')
-        };
+        const gScenes = { 1: document.getElementById('g-scene-1'), 2: document.getElementById('g-scene-2'), 3: document.getElementById('g-scene-3') };
 
         function resizeCanvas() {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -748,26 +557,78 @@
         scenePills.forEach((btn) => btn.addEventListener('click', () => goScene(Number(btn.dataset.scene))));
         document.getElementById('to-scene-2').addEventListener('click', () => goScene(2));
         document.getElementById('to-scene-3').addEventListener('click', () => goScene(3));
+
+        const smokeParticles = [];
         document.getElementById('blow-candle-btn').addEventListener('click', () => {
             candlesLit = !candlesLit;
-            document.getElementById('blow-candle-btn').textContent = candlesLit ? '🕯 Thổi nến' : '✨ Thắp lại nến';
+            document.getElementById('blow-candle-btn').textContent = candlesLit ? '🕯 Thổi nến & gửi ước nguyện' : '✨ Thắp lại nến';
             document.getElementById('cake-wish-text').textContent = candlesLit
-                ? 'Chúc mọi điều ước của Mẹ sẽ luôn thành hiện thực nhé!'
-                : 'Điều ước ngày 31/12 đã được gửi vào bầu trời sao rồi ✨';
+                ? '“Mong mẹ có những buổi sáng thong thả, ăn ngon ngủ sâu và luôn mỉm cười.”'
+                : '“Điều ước ngày 31/12 đã bay lên cùng làn khói ấm — chúc mẹ luôn bình an.”';
+            if (!candlesLit) {
+                for (let k = 0; k < 45; k++) {
+                    smokeParticles.push({
+                        x: (Math.random() - 0.5) * 70,
+                        y: -96,
+                        vx: (Math.random() - 0.5) * 0.7,
+                        vy: -0.9 - Math.random() * 1.1,
+                        r: 2 + Math.random() * 4,
+                        a: 0.75
+                    });
+                }
+            }
         });
 
-        const stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, a: 0.25 + Math.random() * 0.7, tw: Math.random() * Math.PI * 2 }));
-        const cakeParticles = [];
-        for (let i = 0; i < 420; i++) {
-            const ang = Math.random() * Math.PI * 2, rad = Math.sqrt(Math.random()) * 115, y = (Math.random() - 0.5) * 58;
-            cakeParticles.push({ x: Math.cos(ang) * rad, y: y + 20, z: Math.sin(ang) * rad, c: i % 5 === 0 ? '#fff5f8' : '#f472b6', s: 1.5 + Math.random() * 1.8 });
+        const stars = Array.from({ length: 150 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, a: 0.2 + Math.random() * 0.55, tw: Math.random() * Math.PI * 2 }));
+
+        // Xay dung banh kem 2 tang chi tiet: de banh, kem chay vien, ngoc trai, 5 nen + hao quang
+        const cakePoints = [];
+        function addRing(y, radius, count, color, size, jitter = 0) {
+            for (let i = 0; i < count; i++) {
+                const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.08;
+                const r = radius + (Math.random() - 0.5) * jitter;
+                cakePoints.push({ x: Math.cos(a) * r, y, z: Math.sin(a) * r, c: color, s: size });
+            }
         }
-        for (let i = 0; i < 280; i++) {
-            const ang = Math.random() * Math.PI * 2, rad = Math.sqrt(Math.random()) * 76, y = (Math.random() - 0.5) * 46;
-            cakeParticles.push({ x: Math.cos(ang) * rad, y: y - 34, z: Math.sin(ang) * rad, c: i % 4 === 0 ? '#fde68a' : '#f9a8d4', s: 1.4 + Math.random() * 1.7 });
+        // De banh kem
+        addRing(52, 134, 68, '#f6e7d8', 2.4, 2);
+        addRing(55, 122, 48, '#e8d0be', 1.8, 2);
+        // Tang duoi (kem hong ruou nhat + vien ngoc trai)
+        for (let row = 0; row < 11; row++) {
+            const y = 48 - row * 5.2;
+            const col = row === 0 || row === 10 ? '#fcf8f4' : (row % 2 === 0 ? '#e6b8c2' : '#d593a3');
+            addRing(y, 112, 64, col, 2.1, 1.5);
         }
-        [-28, 0, 28].forEach((cx) => {
-            for (let h = 0; h < 26; h++) cakeParticles.push({ x: cx + (Math.random() - 0.5) * 4, y: -58 - h * 1.3, z: (Math.random() - 0.5) * 4, c: '#fff7ed', s: 1.8 });
+        addRing(46, 115, 36, '#fff6ec', 2.5, 0.5); // vien ngoc trai day
+        // Kem chay tren tang duoi
+        for (let d = 0; d < 12; d++) {
+            const a = (d / 12) * Math.PI * 2;
+            const len = 14 + (d % 3) * 8;
+            for (let k = 0; k < len; k += 3) {
+                cakePoints.push({ x: Math.cos(a) * 113, y: -6 + k, z: Math.sin(a) * 113, c: '#fcf8f4', s: 2.2 });
+            }
+        }
+        // Tang tren
+        for (let row = 0; row < 9; row++) {
+            const y = -12 - row * 5.0;
+            const col = row === 0 || row === 8 ? '#fcf8f4' : (row % 2 === 0 ? '#f0cbd4' : '#c97b8e');
+            addRing(y, 76, 48, col, 2.0, 1.2);
+        }
+        addRing(-14, 79, 28, '#fff6ec', 2.3, 0.5);
+        // Mat banh tren cung (hoa kem xoan)
+        for (let i = 0; i < 160; i++) {
+            const tSp = Math.random() * Math.PI * 2;
+            const rSp = Math.sqrt(Math.random()) * 72;
+            cakePoints.push({ x: Math.cos(tSp) * rSp, y: -57, z: Math.sin(tSp) * rSp, c: i % 4 === 0 ? '#f6e7d8' : '#f4d2da', s: 1.9 });
+        }
+        // 5 cay nen quanh tam
+        const candleOffsets = [
+            [0, -18], [-34, -6], [34, -6], [-20, 26], [20, 26]
+        ];
+        candleOffsets.forEach(([cx, cz]) => {
+            for (let h = 0; h < 14; h++) {
+                cakePoints.push({ x: cx, y: -58 - h * 2.2, z: cz, c: h % 3 === 0 ? '#e6c7b8' : '#fcf8f4', s: 2.3 });
+            }
         });
 
         const PHOTOS = Array.from({ length: 8 }, (_, i) => ({
@@ -782,7 +643,7 @@
             const img = document.createElement('img');
             img.src = p.src; img.alt = p.caption;
             img.onerror = () => {
-                img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="375" viewBox="0 0 300 375"><rect width="300" height="375" fill="#f8e8ee"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#b86c7c" font-family="Georgia" font-size="22">♡ ${p.caption}</text></svg>`);
+                img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="375" viewBox="0 0 300 375"><rect width="300" height="375" fill="#f6e7d8"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#7a263a" font-family="Georgia" font-size="22">♡ ${p.caption}</text></svg>`);
             };
             const span = document.createElement('span');
             span.textContent = p.caption;
@@ -802,29 +663,88 @@
             if (!galaxyActive) return;
             t += 0.014;
             ctx.clearRect(0, 0, W, H);
+
             stars.forEach((s) => {
                 const alpha = s.a * (0.65 + 0.35 * Math.sin(t * 2 + s.tw));
-                ctx.fillStyle = `rgba(255, 240, 248, ${alpha})`;
+                ctx.fillStyle = `rgba(252, 240, 232, ${alpha})`;
                 ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
             });
+
             if (currentScene === 2) {
-                const cx = W * 0.5, cy = H * 0.45, scale = Math.min(1.05, W / 560), rot = t * 0.55, cosR = Math.cos(rot), sinR = Math.sin(rot);
-                cakeParticles.forEach((p) => {
-                    const rx = p.x * cosR - p.z * sinR, rz = p.x * sinR + p.z * cosR, persp = 420 / (420 + rz);
-                    ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0.25, Math.min(1, persp));
-                    ctx.beginPath(); ctx.arc(cx + rx * persp * scale, cy + (p.y + rz * 0.2) * persp * scale, p.s * persp, 0, Math.PI * 2); ctx.fill();
+                const cx = W * 0.5;
+                const cy = H * 0.52 + Math.sin(t * 1.6) * 14; // banh kem bay nhe
+                const scale = Math.min(1.18, W / 540);
+                const rot = t * 0.42;
+                const cosR = Math.cos(rot), sinR = Math.sin(rot);
+
+                // Hao quang am duoi banh
+                const glow = ctx.createRadialGradient(cx, cy + 28, 12, cx, cy + 28, 185 * scale);
+                glow.addColorStop(0, 'rgba(230, 184, 194, 0.28)');
+                glow.addColorStop(1, 'rgba(230, 184, 194, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath(); ctx.arc(cx, cy + 28, 185 * scale, 0, Math.PI * 2); ctx.fill();
+
+                // Sap xep theo chieu sau de banh co chieu sau that
+                const projected = cakePoints.map((p) => {
+                    const rx = p.x * cosR - p.z * sinR;
+                    const rz = p.x * sinR + p.z * cosR;
+                    const persp = 460 / (460 + rz);
+                    return {
+                        sx: cx + rx * persp * scale,
+                        sy: cy + (p.y + rz * 0.16) * persp * scale,
+                        r: p.s * persp * scale,
+                        c: p.c,
+                        rz
+                    };
+                }).sort((a, b) => b.rz - a.rz);
+
+                projected.forEach((pt) => {
+                    ctx.fillStyle = pt.c;
+                    ctx.globalAlpha = 0.92;
+                    ctx.beginPath();
+                    ctx.arc(pt.sx, pt.sy, Math.max(0.8, pt.r), 0, Math.PI * 2);
+                    ctx.fill();
                 });
+
+                // 5 ngon nen + anh sang am
                 if (candlesLit) {
-                    [-28, 0, 28].forEach((fx) => {
-                        const rx = fx * cosR, rz = fx * sinR, persp = 420 / (420 + rz);
-                        const sx = cx + rx * persp * scale, sy = cy + (-98 + Math.sin(t * 14 + fx) * 2.5 + rz * 0.2) * persp * scale;
-                        const grad = ctx.createRadialGradient(sx, sy, 1, sx, sy, 18);
-                        grad.addColorStop(0, 'rgba(255, 250, 210, 1)'); grad.addColorStop(0.4, 'rgba(251, 146, 60, 0.85)'); grad.addColorStop(1, 'rgba(251, 146, 60, 0)');
-                        ctx.fillStyle = grad; ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(sx, sy, 18, 0, Math.PI * 2); ctx.fill();
+                    candleOffsets.forEach(([ox, oz], idx) => {
+                        const rx = ox * cosR - oz * sinR;
+                        const rz = ox * sinR + oz * cosR;
+                        const persp = 460 / (460 + rz);
+                        const sx = cx + rx * persp * scale;
+                        const sy = cy + (-96 + rz * 0.16) * persp * scale;
+                        const flicker = Math.sin(t * 15 + idx * 1.7) * 2.2;
+
+                        const halo = ctx.createRadialGradient(sx, sy, 1, sx, sy, 22 * scale);
+                        halo.addColorStop(0, 'rgba(255, 245, 214, 0.95)');
+                        halo.addColorStop(0.45, 'rgba(235, 168, 122, 0.45)');
+                        halo.addColorStop(1, 'rgba(235, 168, 122, 0)');
+                        ctx.fillStyle = halo;
+                        ctx.globalAlpha = 1;
+                        ctx.beginPath(); ctx.arc(sx, sy, 22 * scale, 0, Math.PI * 2); ctx.fill();
+
+                        ctx.fillStyle = '#fff9eb';
+                        ctx.beginPath();
+                        ctx.ellipse(sx, sy - 4 + flicker * 0.4, 3.2 * scale, 7.5 * scale, 0, 0, Math.PI * 2);
+                        ctx.fill();
                     });
+                }
+
+                // Lan khoi bay len sau khi thoi nen
+                for (let i = smokeParticles.length - 1; i >= 0; i--) {
+                    const sm = smokeParticles[i];
+                    sm.x += sm.vx + Math.sin(t * 4 + i) * 0.25;
+                    sm.y += sm.vy;
+                    sm.r += 0.08;
+                    sm.a -= 0.012;
+                    if (sm.a <= 0) { smokeParticles.splice(i, 1); continue; }
+                    ctx.fillStyle = `rgba(248, 242, 238, ${sm.a.toFixed(2)})`;
+                    ctx.beginPath(); ctx.arc(cx + sm.x * scale, cy + sm.y * scale, sm.r * scale, 0, Math.PI * 2); ctx.fill();
                 }
                 ctx.globalAlpha = 1;
             }
+
             if (currentScene === 3) {
                 const radiusX = Math.min(340, W * 0.36), radiusZ = Math.min(260, W * 0.28), total = photoCards.length;
                 photoCards.forEach((card, i) => {
@@ -836,6 +756,7 @@
                     card.style.opacity = (0.42 + depth * 0.58).toFixed(2);
                 });
             }
+
             rafId = requestAnimationFrame(renderGalaxy);
         }
     </script>
